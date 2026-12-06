@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  body { width: 320px; margin: 0; font: 13px/1.4 "Segoe UI", system-ui, sans-serif; color: #242424; }
+  header { padding: 12px 14px; background: #0078d4; color: #fff; font-weight: 600; }
+  main { padding: 12px 14px; }
+  .status { font-size: 12px; color: #616161; margin-bottom: 10px; word-break: break-all; }
+  .status.bad { color: #c50f1f; }
+  h2 { font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: #616161; margin: 12px 0 6px; }
+  .row { display: flex; gap: 8px; }
+  button { flex: 1; padding: 7px 8px; border: 1px solid #0078d4; border-radius: 4px; background: #fff; color: #0078d4; font: inherit; cursor: pointer; }
+  button.primary { background: #0078d4; color: #fff; }
+  button:disabled { opacity: .45; cursor: default; }
+  #policyName { font-weight: 600; margin-bottom: 6px; min-height: 18px; }
+  #msg { margin-top: 10px; font-size: 12px; min-height: 16px; }
+  #msg.error { color: #c50f1f; } #msg.success { color: #107c10; }
+</style>
+</head>
+<body>
+  <header>CA Policy JSON Export</header>
+  <main>
+    <div id="status" class="status">Checking…</div>
+    <section id="current">
+      <h2>This policy</h2>
+      <div id="policyName">Open a policy in Entra to export it.</div>
+      <div class="row">
+        <button id="copy" class="primary" disabled>Copy JSON</button>
+        <button id="download" disabled>Download</button>
+      </div>
+    </section>
+    <h2>All policies</h2>
+    <div class="row">
+      <button id="all">Download all (one file)</button>
+    </div>
+    <div id="msg"></div>
+  </main>
+  <script src="shared.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
